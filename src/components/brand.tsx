@@ -55,7 +55,13 @@ export function CallButton({ tone = 'light', location, label }: { tone?: 'light'
   return (
     <PhoneLink phone={site.business.phone} location={location} className={`btn ${tone === 'light' ? 'btn-light' : 'btn-navy'}`}>
       <Phone aria-hidden="true" className="size-5" strokeWidth={2.4} />
-      <span>{label ?? `Soita ${site.business.phone}`}</span>
+      {label ? (
+        <span>{label}</span>
+      ) : (
+        <span>
+          Soita <span className="whitespace-nowrap">{site.business.phone}</span>
+        </span>
+      )}
     </PhoneLink>
   )
 }

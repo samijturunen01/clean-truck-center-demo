@@ -66,7 +66,7 @@ export function Layout() {
       <header ref={header} className="sticky top-0 z-40 bg-navy text-white shadow-[0_1px_0_0_var(--color-navy-3)]">
         <div className="wrap flex h-[4.5rem] items-center justify-between gap-4 lg:h-20">
           <HomeLink className="-ml-1 flex flex-none items-center rounded-sm p-1">
-            <img src={asset('brand/logo-horizontal-white.svg')} alt="" width={992} height={160} className="h-9 w-auto sm:h-10 lg:h-11" />
+            <img src={asset('brand/logo-horizontal-white.svg')} alt="" width={992} height={160} className="h-[1.85rem] w-auto min-[400px]:h-9 sm:h-10 lg:h-11" />
           </HomeLink>
           <nav aria-label="Päävalikko" data-nav="main" className="hidden lg:block">
             <ul className="flex items-center gap-1 xl:gap-2">
@@ -207,8 +207,9 @@ export function Layout() {
           <Phone aria-hidden="true" className="size-5" strokeWidth={2.4} />
           Soita {site.business.phone}
         </PhoneLink>
-        <ExternalLink href={links.whatsapp} className="btn btn-ghost-light min-h-12 px-4" onClick={ctaClick('mobile_bar', 'whatsapp')} aria-label="WhatsApp-viesti">
+        <ExternalLink href={links.whatsapp} className="btn btn-ghost-light min-h-12 px-4" onClick={ctaClick('mobile_bar', 'whatsapp')}>
           <MessageCircle aria-hidden="true" className="size-5" />
+          <span className="sr-only">WhatsApp-viesti</span>
         </ExternalLink>
       </div>
     </div>

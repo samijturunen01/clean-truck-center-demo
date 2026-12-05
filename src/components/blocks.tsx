@@ -161,7 +161,6 @@ export function ContactBand({ title = 'Varaa pesuaika – soita ja sovitaan', ch
           </div>
         </div>
       </div>
-      <RoadLine className="absolute bottom-0 left-0 translate-y-1/2 text-navy-3" />
     </section>
   )
 }

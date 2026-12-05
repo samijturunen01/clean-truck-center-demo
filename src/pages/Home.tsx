@@ -120,7 +120,7 @@ export function HomePage() {
           {facts.map((fact) => (
             <div key={fact.text} className="flex flex-col-reverse">
               <dt className="mt-2 max-w-[14rem] text-slate">{fact.text}</dt>
-              <dd className="display flex items-center gap-2 text-[clamp(2.4rem,5vw,3.6rem)] text-navy">
+              <dd className="display flex items-center gap-2 text-[clamp(2.4rem,5vw,3.6rem)] text-navy normal-case">
                 {fact.value}
                 {fact.star ? <Star aria-hidden="true" className="size-7 fill-booth text-booth" /> : null}
               </dd>
@@ -148,9 +148,7 @@ export function HomePage() {
           <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
             {steps.map((step, i) => (
               <li key={step.title} className="relative">
-                <span aria-hidden="true" className="display block text-[4.5rem] leading-none text-hall/30">
-                  0{i + 1}
-                </span>
+                <span aria-hidden="true" data-n={`0${i + 1}`} className="display block h-[4.5rem] text-[4.5rem] leading-none text-hall/30 before:content-[attr(data-n)]" />
                 <h3 className="display-sm -mt-6 text-2xl text-navy">{step.title}</h3>
                 <p className="mt-3 text-slate">{step.text}</p>
               </li>

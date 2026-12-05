@@ -72,7 +72,7 @@ export function CompanyPage() {
             {hall.map((item) => (
               <div key={item.value} className="flex flex-col-reverse">
                 <dt className="mt-3 text-steel">{item.text}</dt>
-                <dd className="display flex h-[clamp(2.2rem,4vw,3.2rem)] items-center text-[clamp(2.2rem,4vw,3.2rem)]">
+                <dd className="display flex h-[clamp(2.2rem,4vw,3.2rem)] items-center text-[clamp(2.2rem,4vw,3.2rem)] normal-case">
                   {item.logo ? <img src={asset(item.logo)} alt={item.value} width={100} height={26} className="h-[0.78em] w-auto" loading="lazy" /> : item.value}
                 </dd>
               </div>

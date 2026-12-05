@@ -3,6 +3,7 @@
  * with anchors, how pricing works, a few authentic photos of washed vehicles and the FAQ.
  */
 import { Link } from 'react-router'
+import { SectionLink } from '../core/routing/links'
 import { ArrowRight } from 'lucide-react'
 import { ResponsiveImage, type ImageName } from '../core/media/ResponsiveImage'
 import { CallButton, QuoteButton, SectionHeading } from '../components/brand'
@@ -66,7 +67,7 @@ const gallery: Array<{ image: ImageName; alt: string; caption: string; span?: st
     alt: 'Valoin koristeltu punainen jouluauto pesuhallissa joulukuusen vieressä, edessä toimistokoira Vivi',
     caption: 'Joulukuu 2025: jouluauto kävi pesulla ennen kiertueensa jatkamista',
     frame: 'aspect-[16/9]',
-    position: '50% 38%',
+    position: '50% 52%',
   },
 ]
 
@@ -82,13 +83,33 @@ export function ServicesPage() {
             tehokas pesulinjasto tekevät pesusta sujuvan vuodenajasta riippumatta.
           </p>
         }
+        image="kippiyhdistelma-iltarusko"
+        imageAlt="Pesty turkoosi kippiyhdistelmä sivulta kuvattuna auringonlaskussa"
+        imagePosition="72% 60%"
       >
         <CallButton location="services_hero" />
         <QuoteButton location="services_hero" />
       </PageHero>
 
+      <nav aria-label="Tällä sivulla" className="border-b border-mist bg-white">
+        <ul className="wrap flex flex-wrap gap-x-8 gap-y-2 py-4 text-sm font-semibold">
+          {[
+            ['ajoneuvot', 'Ajoneuvot'],
+            ['lisapalvelut', 'Lisäpalvelut'],
+            ['hinnat', 'Hinnat'],
+            ['kysymykset', 'Usein kysyttyä'],
+          ].map(([id, label]) => (
+            <li key={id}>
+              <SectionLink to={`/palvelut#${id}`} className="inline-flex min-h-11 items-center text-navy underline-offset-4 hover:underline">
+                {label}
+              </SectionLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       {/* VEHICLE GROUPS */}
-      <section aria-labelledby="groups-title" className="py-20 lg:py-28">
+      <section id="ajoneuvot" tabIndex={-1} aria-labelledby="groups-title" className="py-20 focus:outline-none lg:py-28">
         <div className="wrap">
           <SectionHeading id="groups-title" eyebrow="Ajoneuvot" title="Valitse kalustosi" />
           <ul className="mt-12 grid gap-12">
@@ -119,7 +140,7 @@ export function ServicesPage() {
       </section>
 
       {/* EXTRAS */}
-      <section aria-labelledby="extras-title" className="bg-frost py-20 lg:py-28">
+      <section id="lisapalvelut" tabIndex={-1} aria-labelledby="extras-title" className="bg-frost py-20 focus:outline-none lg:py-28">
         <div className="wrap">
           <SectionHeading id="extras-title" eyebrow="Lisäpalvelut" title="Pesun lisäksi">
             <p>Lisäpalvelut hoituvat samalla käynnillä. Kerro toiveistasi, kun sovit pesuajan.</p>
@@ -203,7 +224,7 @@ export function ServicesPage() {
       </section>
 
       {/* FAQ */}
-      <section aria-labelledby="faq-title" className="py-20 lg:py-28">
+      <section id="kysymykset" tabIndex={-1} aria-labelledby="faq-title" className="py-20 focus:outline-none lg:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
           <SectionHeading id="faq-title" eyebrow="Usein kysyttyä" title="Kysymyksiä pesusta">
             <p>Etkö löytänyt vastausta? Soita ja kysy – autamme mielellämme.</p>

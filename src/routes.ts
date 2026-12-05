@@ -43,6 +43,8 @@ const routeList: RouteDef[] = [
       'Ulko- ja sisäpesut raskaalle kalustolle, hapotus, vahaukset, teippien poistot, ohjaamosiivoukset ja lämmin halli yön yli Joensuussa.',
     nav: { label: 'Palvelut', order: 10 },
     sections: [
+      { id: 'ajoneuvot', label: 'Ajoneuvot' },
+      { id: 'lisapalvelut', label: 'Lisäpalvelut' },
       { id: 'sisapesut', label: 'Sisäpesut' },
       { id: 'hapotus', label: 'Hapotus' },
       { id: 'vahaus', label: 'Vahaukset' },
@@ -50,6 +52,7 @@ const routeList: RouteDef[] = [
       { id: 'sisasiivous', label: 'Sisätilat' },
       { id: 'halli-yon-yli', label: 'Halli yön yli' },
       { id: 'hinnat', label: 'Hinnat' },
+      { id: 'kysymykset', label: 'Usein kysyttyä' },
     ],
     jsonLd: ({ url, siteUrl }) => [
       serviceJsonLd({

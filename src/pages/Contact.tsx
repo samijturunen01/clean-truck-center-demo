@@ -157,7 +157,7 @@ export function ContactPage() {
       <section id="lomake" aria-labelledby="form-title" tabIndex={-1} className="bg-frost py-20 focus:outline-none lg:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
           <SectionHeading id="form-title" eyebrow="Tarjouspyyntö" title="Pyydä tarjous tai kysy pesuaikaa">
-            <p>Kerro, mitä pestään ja milloin sinulle sopisi. Otamme yhteyttä puhelimitse tai sähköpostilla.</p>
+            <p>Kerro, mitä pestään ja milloin sinulle sopisi. Jos asialla on kiire, soita – pesuaika sovitaan nopeimmin puhelimessa.</p>
             <p className="mt-4">Yrityksille suunnittelemme myös jatkuvan pesusopimuksen – valitse silloin aiheeksi pesusopimus.</p>
           </SectionHeading>
           <div className="bg-white p-6 shadow-[0_1px_0_0_var(--color-mist)] sm:p-10">
