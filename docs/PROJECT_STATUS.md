@@ -123,11 +123,15 @@ by the owner's authorization (Prompt §8). Plates blurred. Kärcher logo public 
 - `npx playwright test`: 131 passed, 1 skipped (desktop, mobile, production preview; axe on every
   route, overflow at 360/390/768/1024/1440, cursor, routing, forms, SEO, site tests).
 - `npm run review:shots`: all pages at 1440 and 390 inspected; brand check and intro frames inspected.
+- Live (5.12.2026): GitHub Actions deploy run 47526135219 succeeded (CI suite 131 passed in the
+  workflow). All routes return 200, unknown URLs 404, `noindex` and "Konseptidemo" present.
+  `LIVE_URL=https://samijturunen01.github.io npx playwright test --project=desktop --project=mobile`:
+  all passed after fixing a test that assumed a localhost origin.
 
 ## Deployment status
 
-See the table at the top; GitHub Pages via the starter's workflow (`DEPLOY_ENABLED=true` on this
-repository only).
+Deployed 5.12.2026 to https://samijturunen01.github.io/clean-truck-center-demo/ via the starter's
+workflow (Pages source GitHub Actions, `DEPLOY_ENABLED=true` on this repository only).
 
 ## Next recommended action
 

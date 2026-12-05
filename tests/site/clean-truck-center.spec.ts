@@ -72,12 +72,14 @@ test('quote form: the fleet field appears only for wash-contract inquiries', asy
 })
 
 test('quote form: phone is required, e-mail optional, and the demo sends nothing', async ({ page }) => {
-  const requests: string[] = []
-  page.on('request', (r) => {
-    if (!r.url().startsWith('http://127.0.0.1')) requests.push(r.url())
-  })
   await page.goto(url('/yhteystiedot#lomake'))
   await ready(page)
+  // From here on nothing may leave the site, and nothing may be posted anywhere.
+  const origin = new URL(page.url()).origin
+  const requests: string[] = []
+  page.on('request', (r) => {
+    if (r.method() !== 'GET' || !r.url().startsWith(origin)) requests.push(`${r.method()} ${r.url()}`)
+  })
   const form = page.locator('form[data-form="contact"]')
   await form.getByText('Kertapesu', { exact: true }).click()
   await form.locator('select[name="vehicle"]').selectOption('rekka')
