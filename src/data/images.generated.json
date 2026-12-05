@@ -1,1 +1,158 @@
-{}
+{
+  "lane-yhdistelma": {
+    "width": 960,
+    "height": 800,
+    "widths": [
+      360,
+      540,
+      720,
+      960
+    ],
+    "fallback": 960
+  },
+  "lane-sailio": {
+    "width": 960,
+    "height": 800,
+    "widths": [
+      360,
+      540,
+      720,
+      960
+    ],
+    "fallback": 960
+  },
+  "lane-kippi": {
+    "width": 960,
+    "height": 800,
+    "widths": [
+      360,
+      540,
+      720,
+      960
+    ],
+    "fallback": 960
+  },
+  "lane-metsakone": {
+    "width": 960,
+    "height": 800,
+    "widths": [
+      360,
+      540,
+      720,
+      960
+    ],
+    "fallback": 960
+  },
+  "yhdistelma-pilvet": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "sailioyhdistelma-aamu": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "kippiyhdistelma-iltarusko": {
+    "width": 1600,
+    "height": 900,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "metsakone-talvi": {
+    "width": 1600,
+    "height": 1565,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "imuauto-halli": {
+    "width": 1600,
+    "height": 1520,
+    "widths": [
+      480,
+      720,
+      960,
+      1280,
+      1600
+    ],
+    "fallback": 960
+  },
+  "pesuhalli-kyltti": {
+    "width": 992,
+    "height": 1648,
+    "widths": [
+      360,
+      540,
+      720,
+      992
+    ],
+    "fallback": 992
+  },
+  "jouluauto-2025": {
+    "width": 1200,
+    "height": 1701,
+    "widths": [
+      400,
+      600,
+      900,
+      1200
+    ],
+    "fallback": 900
+  },
+  "sahkobussi-sivu": {
+    "width": 960,
+    "height": 593,
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "fallback": 960
+  },
+  "sahkobussi-keula": {
+    "width": 948,
+    "height": 960,
+    "widths": [
+      480,
+      720,
+      948
+    ],
+    "fallback": 948
+  },
+  "bussi-sisatila": {
+    "width": 640,
+    "height": 1280,
+    "widths": [
+      320,
+      480,
+      640
+    ],
+    "fallback": 640
+  }
+}

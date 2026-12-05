@@ -118,27 +118,27 @@ export const site = {
     productionUrl: '',
   },
   business: {
-    legalName: '',
-    businessId: '',
-    phone: '',
-    email: '',
-    address: { street: '', postalCode: '', city: '', country: 'FI' },
-    areaServed: [],
-    sameAs: [],
-    schemaType: 'LocalBusiness',
+    legalName: 'Clean Truck Center Oy',
+    businessId: '3395989-1',
+    phone: '050 324 9731',
+    email: 'cleantruckcenter@gmail.com',
+    address: { street: 'Lukkotie 9', postalCode: '80100', city: 'Joensuu', country: 'FI' },
+    areaServed: ['Joensuu', 'Pohjois-Karjala'],
+    sameAs: ['https://www.facebook.com/cleancartoy/'],
+    schemaType: 'AutoWash',
   },
   seo: {
     titleTemplate: '%s | Clean Truck Center',
-    ogImage: '',
-    ogImageAlt: '',
+    ogImage: 'og.jpg',
+    ogImageAlt: 'Clean Truck Centerin valkoinen logo tummansinisellä pohjalla ja pesty säiliöyhdistelmä Joensuussa',
   },
   forms: {
     captchaAction: 'contact',
   },
   privacy: {
-    updated: '2026-12-03',
+    updated: '2026-12-05',
     retention: {},
-    embeds: [],
+    embeds: ['google-maps'],
   },
   integrations: {
     analytics: { selected: false, provider: 'ga4' },
@@ -146,6 +146,6 @@ export const site = {
     payments: { selected: false, provider: '' },
   },
   performance: {
-    preloadFonts: [],
+    preloadFonts: ['poppins-latin-900-italic', 'inter-latin-wght-normal'],
   },
 } satisfies SiteConfig as SiteConfig

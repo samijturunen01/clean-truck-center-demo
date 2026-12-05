@@ -1,6 +1,10 @@
 import { startTransition, StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
+import '@fontsource/poppins/latin-700-italic.css'
+import '@fontsource/poppins/latin-800-italic.css'
+import '@fontsource/poppins/latin-900-italic.css'
+import '@fontsource-variable/inter/wght.css'
 import { App } from './app/App'
 import './styles/index.css'
 
