@@ -15,7 +15,7 @@ export function PrivacyPage() {
       <section className="bg-navy text-white">
         <div className="wrap pt-12 pb-14 lg:pt-16">
           <p className="eyebrow text-hall-light">Clean Truck Center Oy</p>
-          <h1 className="display mt-4 text-[clamp(2.2rem,5.6vw,4.2rem)]">{notice.title}</h1>
+          <h1 className="display mt-4 text-[clamp(1.6rem,7.8vw,2.2rem)] sm:text-[clamp(2.2rem,5.6vw,4.2rem)]">{notice.title}</h1>
           <RoadLine className="mt-6 max-w-56 text-hall" />
         </div>
       </section>

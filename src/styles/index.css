@@ -448,10 +448,11 @@ html.js [data-reveal='draw'][data-shown] .rl-bar {
   }
 }
 
-/* Long Finnish compound words wrap instead of overflowing. */
+/* Headings never split a word (no automatic hyphenation): sizes are set so the longest word fits
+   at 320 px. overflow-wrap is only a last-resort guard against horizontal overflow. */
 h1,
 h2,
 h3 {
   overflow-wrap: break-word;
-  hyphens: auto;
+  hyphens: manual;
 }

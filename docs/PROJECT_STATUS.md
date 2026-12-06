@@ -68,6 +68,11 @@ owners. Details: `docs/CONVERSION_STRATEGY.md`, measurement: `docs/CONVERSION_ME
     C) text left, tanker photo right.
   - Chosen A. B lost: 1600 px is soft full-bleed on large/retina screens and shows one customer's
     livery as the whole brand. C lost: one photo hides the variety, which is the main proof.
+  - Revised 2026-12-05 (customer feedback): the first build put the photo band below the fold
+    (6 % visible at 1366×768, none on phones) and auto-hyphenation split "KALUS-TON". Now: H1 max
+    5rem and capped by viewport height (2 lines on desktop), shorter lead, band height follows the
+    viewport on desktop, hours/rating aside moves below the band on phones, `hyphens: manual` on
+    headings. Measured: band fully in the first screen from 1280×720 and 360×740 up.
 - Signature moment "Läpiajo" (CSS on `html.intro`, ≈1.4 s, once): the panels roll in from the left
   (clip-path), a slanted light sweeps through each panel, the ground line draws and its yellow
   diamond pops. H1, copy, CTAs and nav never move. `endIntro()` after 1.5 s; reduced motion = final

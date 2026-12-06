@@ -25,7 +25,7 @@ const lane: Array<{ image: ImageName; alt: string; label: string; position?: str
 const facts = [
   { value: '30 m', text: 'pitkä, lämmin ja läpiajettava pesuhalli' },
   { value: '≈ 1 h', text: 'yhdistelmän ulkopesu yleensä' },
-  { value: '7–22', text: 'auki arkisin, lauantaisin 7–13' },
+  { value: '7–22', text: 'auki arkisin, lauantaisin 7⁠–⁠13' }, // word joiners: the time range never breaks at the dash
   { value: rating.value, text: `Google-arvio, ${rating.count} arvostelua`, star: true },
 ]
 
@@ -47,22 +47,27 @@ export function HomePage() {
     <>
       {/* HERO */}
       <section aria-labelledby="hero-title" className="relative overflow-hidden bg-navy text-white">
-        <div className="wrap grid gap-10 pt-10 sm:pt-14 lg:grid-cols-[1fr_17rem] lg:items-end lg:gap-14 lg:pt-16 xl:grid-cols-[1fr_19rem]">
+        {/* One grid: text, wash lane, aside. The lane comes straight after the CTAs on every width,
+            so the photos are part of the first screen; the aside sits beside the text on desktop
+            and after the lane on phones. */}
+        <div className="wrap grid gap-8 pt-8 sm:pt-10 lg:grid-cols-[1fr_17rem] lg:items-end lg:gap-x-14 lg:gap-y-10 lg:pt-12 xl:grid-cols-[1fr_19rem]">
           <div>
-            <p className="eyebrow text-hall-light">Lämmin, läpiajettava pesuhalli · Lukkotie 9, Joensuu</p>
-            <h1 id="hero-title" className="display mt-5 text-[clamp(2.55rem,7.2vw,6.25rem)]">
+            <p className="eyebrow text-hall-light">
+              <span className="max-sm:hidden">Lämmin, läpiajettava pesuhalli · </span>Lukkotie 9, Joensuu
+            </p>
+            <h1 id="hero-title" className="display mt-4 text-[clamp(2.2rem,min(5.6vw,9.5svh),5rem)]">
               Raskaan kaluston pesut Joensuussa
             </h1>
-            <p className="mt-6 max-w-2xl text-lg text-steel sm:text-xl">
+            <p className="mt-4 max-w-2xl text-base text-steel sm:mt-5 sm:text-lg">
               Rekat, yhdistelmät, säiliöautot, linja-autot, pakettiautot ja työkoneet puhtaiksi lämpimässä hallissa vuodenajasta riippumatta.
-              Yhdistelmän ulkopesu onnistuu yleensä noin tunnissa – soita ja sovitaan aika, joka sopii ajoihisi.
+              Yhdistelmän ulkopesu kestää yleensä noin tunnin.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-7">
               <CallButton location="hero" />
               <QuoteButton location="hero" />
             </div>
           </div>
-          <aside aria-label="Aukiolo ja arviot" className="grid gap-4 border-t border-navy-3 pt-6 text-sm lg:border-t-0 lg:border-l lg:pt-0 lg:pb-2 lg:pl-8">
+          <aside aria-label="Aukiolo ja arviot" className="grid gap-4 border-t border-navy-3 pt-6 text-sm max-lg:order-last lg:border-t-0 lg:border-l lg:pt-0 lg:pb-2 lg:pl-8">
             <p className="flex items-center gap-2 text-base">
               <Star aria-hidden="true" className="size-5 fill-booth text-booth" />
               <span>
@@ -77,11 +82,10 @@ export function HomePage() {
             <OpenStatus className="font-semibold text-white" />
             <WhatsAppLink location="hero" className="link-dark inline-flex items-center gap-2 font-semibold" />
           </aside>
-        </div>
 
-        {/* The wash lane */}
-        <div className="wrap mt-12 lg:mt-14">
-          <ul className="flex [--frame-h:9.5rem] sm:[--frame-h:12rem] lg:[--frame-h:15rem] xl:[--frame-h:17rem]" aria-label="Meillä pestyä kalustoa">
+          {/* The wash lane – its height follows the viewport height on desktop so it fits the first screen. */}
+          <div className="lg:col-span-2">
+          <ul className="flex [--frame-h:9rem] sm:[--frame-h:12rem] lg:[--frame-h:clamp(10rem,calc(100svh-35rem),17rem)]" aria-label="Meillä pestyä kalustoa">
             {lane.map((item, i) => (
               <li
                 key={item.image}
@@ -108,6 +112,7 @@ export function HomePage() {
               </li>
             ))}
           </ul>
+          </div>
         </div>
         <div className="wrap pt-6 pb-10 lg:pb-14">
           <RoadLine className="hero-road text-white" />
