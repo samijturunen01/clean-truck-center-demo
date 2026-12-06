@@ -78,7 +78,12 @@ owners. Details: `docs/CONVERSION_STRATEGY.md`, measurement: `docs/CONVERSION_ME
   diamond pops. H1, copy, CTAs and nav never move. `endIntro()` after 1.5 s; reduced motion = final
   state.
 - Custom interaction: "Mitä tuot pesuun?" vehicle selector (accessible tabs) → method, add-ons,
-  call, quote with vehicle preselected. Live "auki nyt" status from the verified hours.
+  call, quote with vehicle preselected. Mouse hover previews a vehicle without selecting it
+  (2026-12-06, customer request). Live "auki nyt" status from the verified hours: Finnish time,
+  re-evaluated on every full minute and on tab return, unit-tested; shown in the home hero and
+  under the contact page heading.
+- Contact page (2026-12-06, customer request): the quote form section comes directly after the
+  page heading, before the contact cards, hours, map and FAQ.
 
 ## Current phase
 

@@ -61,6 +61,38 @@ test('vehicle selector: arrow keys switch the panel and the quote link preselect
   await expect(form.locator('input[name="topic"][value="kertapesu"]')).toBeChecked()
 })
 
+test('vehicle selector: mouse hover previews a vehicle without selecting it', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'hover preview is for mouse pointers only')
+  await page.goto(url('/'))
+  await ready(page)
+  const tablist = page.getByRole('tablist', { name: 'Ajoneuvotyypit' })
+  await tablist.scrollIntoViewIfNeeded()
+  const tabs = tablist.getByRole('tab')
+  const shown = page.getByRole('tabpanel').getByRole('heading', { level: 3 })
+  await expect(shown).toHaveText('Rekat ja yhdistelmät')
+  await tabs.nth(3).hover()
+  await expect(shown).toHaveText('Linja-autot')
+  await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true')
+  await expect(tabs.nth(3)).toHaveAttribute('aria-selected', 'false')
+  // The preview stays while the pointer moves onto its content, and ends when it leaves the selector.
+  await shown.hover()
+  await expect(shown).toHaveText('Linja-autot')
+  await page.mouse.move(2, 2)
+  await expect(shown).toHaveText('Rekat ja yhdistelmät')
+  await tabs.nth(3).click()
+  await page.mouse.move(2, 2)
+  await expect(tabs.nth(3)).toHaveAttribute('aria-selected', 'true')
+  await expect(shown).toHaveText('Linja-autot')
+})
+
+test('contact page: the quote form is the first content after the page heading', async ({ page }) => {
+  await page.goto(url('/yhteystiedot'))
+  const sections = page.locator('#main section')
+  await expect(sections.nth(0).locator('h1')).toHaveText('Yhteystiedot ja pesuajan varaus')
+  await expect(sections.nth(1)).toHaveAttribute('id', 'lomake')
+  await expect(sections.nth(1).locator('form[data-form="contact"]')).toHaveCount(1)
+})
+
 test('quote form: the fleet field appears only for wash-contract inquiries', async ({ page }) => {
   await page.goto(url('/yhteystiedot?aihe=pesusopimus#lomake'))
   await ready(page)

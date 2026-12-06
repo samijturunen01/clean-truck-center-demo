@@ -36,11 +36,24 @@ export function openState(date = new Date()): { open: boolean; text: string } {
 
 export function OpenStatus({ className = '' }: { className?: string }) {
   const [state, setState] = useState<{ open: boolean; text: string } | null>(null)
+  // Real time: re-evaluated on every full minute (so it flips exactly at opening and closing time)
+  // and whenever the visitor returns to the tab (background tabs throttle timers).
   useEffect(() => {
-    const update = () => setState(openState())
-    update()
-    const timer = window.setInterval(update, 60_000)
-    return () => window.clearInterval(timer)
+    let timer: number | undefined
+    const tick = () => {
+      setState(openState())
+      window.clearTimeout(timer)
+      timer = window.setTimeout(tick, 60_000 - (Date.now() % 60_000) + 50)
+    }
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') tick()
+    }
+    tick()
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      window.clearTimeout(timer)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
   }, [])
   return (
     <p className={`inline-flex min-h-6 items-center gap-2 ${className}`} aria-live="off">

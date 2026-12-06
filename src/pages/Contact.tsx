@@ -1,6 +1,7 @@
 /**
- * Yhteystiedot – the booking channels the company already uses (phone first, WhatsApp, e-mail,
- * Messenger), hours, the hall on a click-to-load map, company details and the quote form.
+ * Yhteystiedot – the quote form is the first content after the page heading; then the booking
+ * channels the company already uses (phone, WhatsApp, e-mail, Messenger), hours, the hall on a
+ * click-to-load map and company details.
  * The form can be preselected from links: ?ajoneuvo=<vehicle> and ?aihe=<topic>.
  */
 import { useMemo } from 'react'
@@ -14,6 +15,7 @@ import { site } from '../core/runtime'
 import { RoadLine, SectionHeading } from '../components/brand'
 import { FaqList, HoursList, PageHero } from '../components/blocks'
 import { InquiryForm } from '../components/InquiryForm'
+import { OpenStatus } from '../components/OpenStatus'
 import { links, phoneDuty } from '../data/content'
 import { topicOptions, vehicleOptions } from '../forms'
 import { contactFaq } from '../routes'
@@ -50,7 +52,21 @@ export function ContactPage() {
             lomakkeella.
           </p>
         }
-      />
+      >
+        <OpenStatus className="font-semibold text-white" />
+      </PageHero>
+
+      <section id="lomake" aria-labelledby="form-title" tabIndex={-1} className="bg-frost py-12 focus:outline-none lg:py-20">
+        <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+          <SectionHeading id="form-title" eyebrow="Tarjouspyyntö" title="Pyydä tarjous tai kysy pesuaikaa">
+            <p>Kerro, mitä pestään ja milloin sinulle sopisi. Jos asialla on kiire, soita – pesuaika sovitaan nopeimmin puhelimessa.</p>
+            <p className="mt-4">Yrityksille suunnittelemme myös jatkuvan pesusopimuksen – valitse silloin aiheeksi pesusopimus.</p>
+          </SectionHeading>
+          <div className="bg-white p-6 shadow-[0_1px_0_0_var(--color-mist)] sm:p-10">
+            <InquiryForm key={preset ? JSON.stringify(preset) : 'empty'} initialValues={preset} />
+          </div>
+        </div>
+      </section>
 
       <section aria-label="Yhteydenottotavat" className="bg-frost">
         <ul className="wrap grid gap-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -150,18 +166,6 @@ export function ContactPage() {
                 <MapPin aria-hidden="true" className="size-4" /> Avaa Google Mapsissa
               </ExternalLink>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="lomake" aria-labelledby="form-title" tabIndex={-1} className="bg-frost py-20 focus:outline-none lg:py-28">
-        <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-          <SectionHeading id="form-title" eyebrow="Tarjouspyyntö" title="Pyydä tarjous tai kysy pesuaikaa">
-            <p>Kerro, mitä pestään ja milloin sinulle sopisi. Jos asialla on kiire, soita – pesuaika sovitaan nopeimmin puhelimessa.</p>
-            <p className="mt-4">Yrityksille suunnittelemme myös jatkuvan pesusopimuksen – valitse silloin aiheeksi pesusopimus.</p>
-          </SectionHeading>
-          <div className="bg-white p-6 shadow-[0_1px_0_0_var(--color-mist)] sm:p-10">
-            <InquiryForm key={preset ? JSON.stringify(preset) : 'empty'} initialValues={preset} />
           </div>
         </div>
       </section>

@@ -2,8 +2,10 @@
  * "Mitä tuot pesuun?" – the visitor picks their vehicle type and sees how it is washed, what can
  * be added and where to go next (service page or a quote request with the vehicle preselected).
  * Accessible tabs: arrow keys, Home/End; every panel is in the prerendered HTML.
+ * Hover preview (mouse only): pointing at a tab shows its panel without selecting it; leaving the
+ * selector returns to the selected tab. Click, tap or the keyboard selects.
  */
-import { useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight, Check } from 'lucide-react'
 import { track } from '../core/analytics'
@@ -25,10 +27,29 @@ export const vehicleFormValue: Record<VehicleId, string> = {
 
 export function VehicleSelector() {
   const [active, setActive] = useState(0)
+  const [preview, setPreview] = useState<number | null>(null)
   const tabs = useRef<Array<HTMLButtonElement | null>>([])
+  const hoverTimer = useRef<number | undefined>(undefined)
   const base = useId()
+  const shown = preview ?? active
+
+  useEffect(() => () => window.clearTimeout(hoverTimer.current), [])
+
+  // A short intent delay so sweeping the pointer across the list does not flash every panel.
+  const startPreview = (index: number) => (event: PointerEvent) => {
+    if (event.pointerType !== 'mouse') return
+    window.clearTimeout(hoverTimer.current)
+    hoverTimer.current = window.setTimeout(() => setPreview(index), 90)
+  }
+  const cancelPreviewTimer = () => window.clearTimeout(hoverTimer.current)
+  const endPreview = () => {
+    window.clearTimeout(hoverTimer.current)
+    setPreview(null)
+  }
 
   const select = (index: number, focus = false) => {
+    window.clearTimeout(hoverTimer.current)
+    setPreview(null)
     setActive(index)
     track('service_interest', { service: vehicles[index].id, location: 'vehicle_selector' })
     if (focus) tabs.current[index]?.focus()
@@ -43,10 +64,11 @@ export function VehicleSelector() {
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-14">
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-14" onPointerLeave={endPreview}>
       <div role="tablist" aria-label="Ajoneuvotyypit" aria-orientation="vertical" className="flex flex-wrap gap-2 lg:flex-col lg:gap-0">
         {vehicles.map((v, i) => {
           const selected = i === active
+          const previewed = !selected && i === preview
           return (
             <button
               key={v.id}
@@ -60,14 +82,20 @@ export function VehicleSelector() {
               aria-controls={`${base}-panel-${v.id}`}
               tabIndex={selected ? 0 : -1}
               onClick={() => select(i)}
+              onPointerEnter={startPreview(i)}
+              onPointerLeave={cancelPreviewTimer}
               onKeyDown={onKeyDown}
               className={`group relative flex min-h-11 items-center gap-3 text-left font-semibold transition-colors max-lg:rounded-sm max-lg:border-2 max-lg:px-4 max-lg:py-2 lg:min-h-14 lg:border-b lg:border-mist lg:py-3 lg:pr-2 lg:text-lg ${
-                selected ? 'text-navy max-lg:border-navy max-lg:bg-navy max-lg:text-white' : 'text-slate hover:text-navy max-lg:border-mist'
+                selected
+                  ? 'text-navy max-lg:border-navy max-lg:bg-navy max-lg:text-white'
+                  : previewed
+                    ? 'text-navy max-lg:border-navy'
+                    : 'text-slate hover:text-navy max-lg:border-mist'
               }`}
             >
               <span
                 aria-hidden="true"
-                className={`hidden h-[5px] -skew-x-[10deg] bg-navy transition-all duration-300 lg:block ${selected ? 'w-8' : 'w-0 group-hover:w-3'}`}
+                className={`hidden h-[5px] -skew-x-[10deg] transition-all duration-300 lg:block ${selected ? 'w-8 bg-navy' : previewed ? 'w-5 bg-hall' : 'w-0 bg-navy group-hover:w-3'}`}
               />
               <span className="max-lg:hidden">{v.label}</span>
               <span className="lg:hidden">{v.short}</span>
@@ -82,7 +110,7 @@ export function VehicleSelector() {
           role="tabpanel"
           id={`${base}-panel-${v.id}`}
           aria-labelledby={`${base}-tab-${v.id}`}
-          hidden={i !== active}
+          hidden={i !== shown}
           className="grid gap-8 md:grid-cols-[1.05fr_1fr] md:items-start"
         >
           <div className="slant-frame relative aspect-[6/5] bg-frost [--frame-h:16rem] md:[--frame-h:22rem]">
